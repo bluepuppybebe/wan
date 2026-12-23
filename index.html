@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>블루퍼피 | 유아 머리핀</title>
+  <meta name="description" content="딸아이 머리에 꽂아주는 유아 머리핀 쇼핑몰, 블루퍼피">
+  <meta name="theme-color" content="#DCECF2">
+  <link rel="icon" href="img/puppy.png" type="image/png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" id="skipLink" href="#main">본문으로 건너뛰기</a>
+
+  <!-- ===== 상단: 로고 · 메뉴 · 아이콘 ===== -->
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="#/" aria-label="블루퍼피 첫 화면">
+        <span class="logo-pic"><img src="img/puppy.png" alt="" width="640" height="624"></span>
+        <span class="logo-text"><b>blue puppy.</b><small>블루퍼피</small></span>
+      </a>
+      <!-- 메뉴는 script.js 의 CATEGORIES 로 채워짐 -->
+      <nav class="site-nav" id="siteNav" aria-label="상품 분류">
+        <ul id="navList"></ul>
+      </nav>
+      <div class="icon-menu">
+        <button type="button" id="searchToggle" aria-label="검색" aria-expanded="false" aria-controls="searchBar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg></button>
+        <a id="userLink" href="#/login"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.6-4 3.4-6 7.5-6s6.900 2 7.500 6"/></svg><span class="sr-only" id="userLabel">로그인</span></a>
+        <a href="#/cart" class="cart-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1 12.500H4L5 8Z"/><path d="M8.500 10.500V7a3.500 3.500 0 0 1 7 0v3.500"/></svg><span class="sr-only">장바구니</span><b id="cartCount">0</b></a>
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="메뉴" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+      </div>
+    </div>
+    <div class="search-bar" id="searchBar" hidden>
+      <form class="wrap search" id="searchForm" role="search">
+        <label class="sr-only" for="searchInput">머리핀 검색</label>
+        <input type="search" id="searchInput" placeholder="리본, 딸기, 강아지…" autocomplete="off" maxlength="30">
+        <button type="submit" class="btn">검색</button>
+      </form>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+
+    <!-- 첫 화면 -->
+    <section class="page" id="page-home">
+      <div class="wrap hero-wrap">
+        <div class="hero" id="hero" role="region" aria-roledescription="슬라이드" aria-label="블루퍼피 머리핀 소개">
+          <article class="slide is-active">
+            <div class="slide-text">
+              <p class="eyebrow" lang="en">HANDMADE HAIR ACCESSORIES</p>
+              <h2>작은 리본,<br>커다란 행복.</h2>
+              <p>아이의 오늘을 조금 더 사랑스럽게.<br>엄마의 정성을 담은 핸드메이드 머리핀.</p>
+              <a class="btn" href="#/products">머리핀 구경하기</a>
+            </div>
+            <img src="img/slide-1.jpg" alt="양 갈래 머리에 파란 체크 리본핀을 꽂은 아이의 뒷모습" width="1231" height="834">
+          </article>
+          <article class="slide">
+            <div class="slide-text">
+              <p class="eyebrow" lang="en">HANDMADE HAIR ACCESSORIES</p>
+              <h2>오늘 머리엔<br>꽃이 피었어요.</h2>
+              <p>노란 꽃술까지 폭신한<br>데이지 꽃 집게핀.</p>
+              <a class="btn" href="#/products?cat=꽃핀">꽃핀 구경하기</a>
+            </div>
+            <img src="img/slide-2.jpg" alt="하얀 데이지 꽃 집게핀 세 개" width="1080" height="520">
+          </article>
+          <article class="slide">
+            <div class="slide-text">
+              <p class="eyebrow" lang="en">HANDMADE HAIR ACCESSORIES</p>
+              <h2>친구 하나<br>꽂고 갈래?</h2>
+              <p>등원길을 같이 걷는<br>몽글몽글 하얀 강아지핀.</p>
+              <a class="btn" href="#/products?cat=동물핀">동물핀 구경하기</a>
+            </div>
+            <img src="img/slide-3.jpg" alt="하늘색 리본을 맨 하얀 강아지 똑딱핀 두 개" width="1520" height="725">
+          </article>
+          <article class="slide">
+            <div class="slide-text">
+              <p class="eyebrow" lang="en">HANDMADE HAIR ACCESSORIES</p>
+              <h2>톡 따서<br>콕 꽂아요.</h2>
+              <p>소풍날 꺼내고 싶은<br>체크무늬 딸기핀.</p>
+              <a class="btn" href="#/products?cat=과일핀">과일핀 구경하기</a>
+            </div>
+            <img src="img/slide-4.jpg" alt="빨간 체크무늬 딸기 핀 두 개" width="1520" height="725">
+          </article>
+          <div class="slide-control">
+            <div id="slideDots" class="slide-dots"></div>
+            <button type="button" id="slidePause" class="slide-pause">멈춤</button>
+          </div>
+        </div>
+      </div>
+
+      <section class="wrap block" aria-labelledby="homeProductsTitle">
+        <div class="block-head">
+          <div>
+            <h2 id="homeProductsTitle">머리핀 컬렉션</h2>
+            <p class="sub">오늘은 어떤 머리핀으로 꾸며볼까요?</p>
+          </div>
+          <a class="more-link" href="#/products">전체 상품 보기</a>
+        </div>
+        <div class="chips" id="homeChips" role="group" aria-label="분류 필터"></div>
+        <ul class="product-grid" id="homeProducts"></ul>
+      </section>
+
+      <!-- 브랜드 이야기 -->
+      <section class="story" id="story" aria-labelledby="storyTitle">
+        <div class="wrap story-inner">
+          <img src="img/puppy.png" alt="한 발을 들고 인사하는 블루퍼피 강아지" width="640" height="624">
+          <div>
+            <h2 id="storyTitle">파란색과 강아지를<br>세상에서 가장 좋아하는 작은 아이.</h2>
+            <p>그 아이의 행복한 미소를 생각하며 블루퍼피가 시작되었습니다.</p>
+            <p>아이들이 좋아하는 것에 엄마의 정성을 더해 작은 행복을 만듭니다.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="grade-band" aria-labelledby="gradeTitle">
+        <div class="wrap block">
+          <div class="block-head">
+            <h2 id="gradeTitle">살수록 핀이 늘어나는 포인트</h2>
+            <p>가입하면 바로 <b id="joinPointText"></b>, 주문할 때마다 등급만큼 쌓여요.</p>
+          </div>
+          <ol class="grade-list" id="gradeList"></ol>
+        </div>
+      </section>
+    </section>
+
+    <!-- 상품 목록 · 검색 · 분류 필터 -->
+    <section class="page wrap block" id="page-products" hidden>
+      <h1 id="productsTitle">전체상품</h1>
+      <div class="chips" id="categoryChips" role="group" aria-label="분류 필터"></div>
+      <p class="result-line" id="resultLine" role="status"></p>
+      <ul class="product-grid" id="productList"></ul>
+    </section>
+
+    <!-- 상품 상세 -->
+    <section class="page wrap block" id="page-detail" hidden></section>
+
+    <!-- 장바구니 -->
+    <section class="page wrap block" id="page-cart" hidden>
+      <h1>장바구니</h1>
+      <div id="cartBody"></div>
+    </section>
+
+    <!-- 체험 결제 -->
+    <section class="page wrap block" id="page-checkout" hidden>
+      <h1>체험 결제</h1>
+      <p class="notice">연습용 결제예요. 실제로 돈이 빠져나가거나 상품이 배송되지 않고, 주문 내역만 남아요.</p>
+      <div id="checkoutBody"></div>
+    </section>
+
+    <!-- 주문 완료 -->
+    <section class="page wrap block narrow" id="page-complete" hidden></section>
+
+    <!-- 로그인 -->
+    <section class="page wrap block narrow" id="page-login" hidden>
+      <h1>로그인</h1>
+      <form id="loginForm" class="form" novalidate>
+        <div class="field">
+          <label for="loginEmail">이메일</label>
+          <input type="email" id="loginEmail" autocomplete="username">
+        </div>
+        <div class="field">
+          <label for="loginPw">비밀번호</label>
+          <input type="password" id="loginPw" autocomplete="current-password">
+        </div>
+        <p class="form-error" id="loginError" role="alert"></p>
+        <button class="btn btn-full" type="submit">로그인</button>
+      </form>
+      <p class="form-foot">아직 회원이 아니신가요? <a class="text-link" id="toSignup" href="#/signup">회원가입하고 포인트 받기</a></p>
+    </section>
+
+    <!-- 회원가입 -->
+    <section class="page wrap block narrow" id="page-signup" hidden>
+      <h1>회원가입</h1>
+      <p class="notice">연습용 쇼핑몰이라 정보가 이 브라우저에만 저장돼요. 평소에 쓰는 비밀번호는 넣지 마세요.</p>
+      <form id="signupForm" class="form" novalidate>
+        <div class="field">
+          <label for="signName">이름</label>
+          <input type="text" id="signName" autocomplete="name" maxlength="20" aria-describedby="signNameErr">
+          <p class="form-error" id="signNameErr"></p>
+        </div>
+        <div class="field">
+          <label for="signEmail">이메일</label>
+          <input type="email" id="signEmail" autocomplete="username" maxlength="60" aria-describedby="signEmailErr">
+          <p class="form-error" id="signEmailErr"></p>
+        </div>
+        <div class="field">
+          <label for="signPw">비밀번호 (8자 이상)</label>
+          <input type="password" id="signPw" autocomplete="new-password" maxlength="50" aria-describedby="signPwErr">
+          <p class="form-error" id="signPwErr"></p>
+        </div>
+        <div class="field">
+          <label for="signPw2">비밀번호 한 번 더</label>
+          <input type="password" id="signPw2" autocomplete="new-password" maxlength="50" aria-describedby="signPw2Err">
+          <p class="form-error" id="signPw2Err"></p>
+        </div>
+        <button class="btn btn-full" type="submit" id="signupSubmit">가입하기</button>
+      </form>
+      <p class="form-foot">이미 회원이신가요? <a class="text-link" id="toLogin" href="#/login">로그인</a></p>
+    </section>
+
+    <!-- 마이페이지 -->
+    <section class="page wrap block" id="page-mypage" hidden></section>
+
+    <!-- 없는 주소 -->
+    <section class="page wrap block narrow" id="page-notfound" hidden>
+      <h1>찾는 화면이 없어요</h1>
+      <p>주소가 바뀌었거나 없는 상품이에요.</p>
+      <p><a class="btn" href="#/products">머리핀 보러 가기</a></p>
+    </section>
+  </main>
+
+  <!-- ===== 하단 ===== -->
+  <footer class="site-footer">
+    <div class="wrap">
+      <p class="footer-name">blue puppy.</p>
+      <p>AI 활용 교육에서 만든 연습용 유아 머리핀 쇼핑몰입니다. 상품과 가격은 예시이며, 실제 결제와 배송은 이루어지지 않습니다.</p>
+      <p>머리핀은 작은 부품이 있어요. 아이가 입에 넣지 않도록 보호자가 함께 살펴주세요.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="notice">이 쇼핑몰은 자바스크립트를 켜야 이용할 수 있어요.</p></noscript>
+  <script src="script.js"></script>
+</body>
+</html>
